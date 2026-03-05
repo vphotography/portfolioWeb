@@ -1,0 +1,419 @@
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-card: #141414;
+  --accent: #3a86ff; /* Electric Blue */
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --gradient: linear-gradient(135deg, #3a86ff 0%, #8338ec 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Navbar Upgrade */
+.navbar {
+  position: fixed;
+  top: 0; width: 100%; z-index: 1000;
+  padding: 1.5rem 5%;
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(15px);
+  padding: 1rem 5%;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-container {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.logo-group {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; letter-spacing: 2px;
+}
+
+.logo-v {
+  background: var(--gradient);
+  padding: 5px 12px; border-radius: 4px;
+}
+
+.nav-links a {
+  color: var(--text-main); text-decoration: none;
+  margin-left: 2.5rem; font-size: 0.9rem; font-weight: 500;
+  transition: color 0.3s;
+}
+
+.cta-nav {
+  background: var(--gradient);
+  padding: 0.8rem 1.5rem; border-radius: 50px;
+  font-weight: 700 !important;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; position: relative;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+              url('https://images.unsplash.com/photo-1492691523567-30730373bdad?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover; background-position: center;
+  overflow: hidden;
+}
+.hero .hero-content img{
+position: absolute;
+top: 0;
+left: 0;
+z-index: -1;
+width:100%;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.1; font-weight: 900; margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.outline-text {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+}
+
+.hero-sub {
+  color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem;
+  font-size: 1.2rem;
+}
+
+.hero-btns { display: flex; gap: 20px; justify-content: center; }
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white; padding: 1rem 2rem; border-radius: 4px;
+  cursor: pointer; display: flex; align-items: center; gap: 10px;
+  transition: 0.3s;
+}
+
+.btn-glass:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+/* Stats Bar */
+.stats-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--bg-card); padding: 4rem 10%;
+    text-align: center;
+}
+
+.stat-value { font-size: 2.5rem; font-weight: 800; display: block; color: var(--accent); }
+.stat-label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+
+/* Portfolio Grid */
+.section { padding: 8rem 10%; }
+.section-intro { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 4rem; 
+}
+
+.filter-group {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.filter-dropdown {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-main);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.filter-dropdown:hover {
+  border-color: var(--accent);
+}
+
+.filter-dropdown:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(58,134,255,0.3);
+}
+/* Portfolio Grid */
+.section { padding: 8rem 10%; }
+
+.section-intro { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-end; 
+  margin-bottom: 4rem; 
+}
+
+/* ⬇⬇ ADD THE MISSING CSS HERE ⬇⬇ */
+
+/* Section Titles */
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.section-title .outline-text {
+  margin-left: 10px;
+}
+
+/* Filter Buttons */
+.filter-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-muted);
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.filter-btn.active {
+  background: var(--gradient);
+  border: none;
+  color: white;
+}
+
+/* Portfolio Overlay Text */
+.p-cat {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.p-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.p-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* About Section Text */
+.accent-text {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.lead-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.signature {
+  margin-top: 2rem;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.4rem;
+  opacity: 0.8;
+}
+
+/* ⬆⬆ END OF ADDED CSS ⬆⬆ */
+.project-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;
+}
+
+.image-wrapper {
+  position: relative; overflow: hidden; aspect-ratio: 16/9;
+  border-radius: 8px;
+}
+
+.image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s transform cubic-bezier(0.4, 0, 0.2, 1); }
+
+.card-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.8);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 3rem; opacity: 0; transition: 0.4s;
+}
+
+.project-card:hover .card-overlay { opacity: 1; }
+.project-card:hover img { transform: scale(1.1); }
+
+.view-btn {
+    background: transparent; border: none; color: var(--accent);
+    margin-top: 20px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+}
+
+/* About Grid */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual {
+    height: 500px; border-radius: 12px;
+    background: url('src/Assets/viniet-patni-photo.jpeg') center/cover;
+    position: relative;
+}
+
+.experience-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gradient); padding: 2rem; border-radius: 4px; font-weight: 800;
+}
+
+/* Footer */
+.footer { background: #050505; padding: 6rem 10% 2rem; border-top: 1px solid #222; }
+.footer-content { display: flex; justify-content: space-between; margin-bottom: 4rem; }
+.footer-socials { display: flex; gap: 20px; }
+
+/* Responsive */
+@media (max-width: 968px) {
+  .project-grid, .about-grid, .stats-bar { grid-template-columns: 1fr; }
+  .section-intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+/* Container Positioning */
+.filter-group {
+  position: relative;
+  z-index: 100;
+}
+
+.custom-select {
+  position: relative;
+  width: 240px;
+}
+
+/* The Main Button */
+.select-trigger {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.select-trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.arrow-icon {
+  transform: rotate(90deg);
+  transition: transform 0.4s ease;
+  color: var(--accent);
+}
+
+.arrow-icon.rotate {
+  transform: rotate(-90deg);
+}
+
+/* Options Wrapper */
+.options-container {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  background: #111;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  
+  /* Initial State for Animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  clip-path: inset(0 0 100% 0); /* Reveals from top to bottom */
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.custom-select.active .options-container {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Individual Items */
+.option-item {
+  padding: 1rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+  
+  /* Staggered entrance animation */
+  transform: translateX(-10px);
+  opacity: 0;
+}
+
+.custom-select.active .option-item {
+  transform: translateX(0);
+  opacity: 1;
+  transition: all 0.4s ease var(--delay);
+}
+
+.option-item:hover {
+  background: var(--gradient);
+  color: white;
+  padding-left: 2rem; /* Subtle "push" effect */
+}
+
+.option-item.selected {
+  color: var(--accent);
+  font-weight: 700;
+}
+.signature {
+  margin-top: -60px;
+  text-align: left;
+}
+
+.signature-img {
+  width: 260px;
+  height: auto;
+  opacity: 0.95;
+}
+
+.signature-img {
+  margin-left: -38px;  
+}
